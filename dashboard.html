@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Barbearia Corta na Frente Pica Atrás</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-dashboard">
+  <div class="page-loader" id="page-loader"><div class="spinner"></div></div>
+  <header class="dashboard-header glass">
+    <a class="brand" href="index.html">Barbearia Corta na Frente Pica Atrás</a>
+    <button id="logout-btn" class="btn btn-outline">Sair</button>
+  </header>
+  <main class="dashboard-main">
+    <section class="dashboard-hero glass">
+      <div>
+        <span>Bem-vindo de volta</span>
+        <h1 id="dashboard-welcome">Olá, Cliente</h1>
+        <p>Gerencie seu perfil e agendamentos com rapidez em uma experiência premium.</p>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <strong id="upcoming-count">0</strong>
+          <span>Próximos agendamentos</span>
+        </div>
+        <div>
+          <strong id="history-count">0</strong>
+          <span>Histórico de cortes</span>
+        </div>
+      </div>
+    </section>
+    <section class="dashboard-grid">
+      <article class="dashboard-card glass">
+        <div class="card-head"><h2>Próximos cortes</h2></div>
+        <div id="upcoming-list" class="timeline"></div>
+      </article>
+      <article class="dashboard-card glass">
+        <div class="card-head"><h2>Histórico</h2></div>
+        <div id="history-list" class="timeline"></div>
+      </article>
+      <article class="dashboard-card glass schedule-card">
+        <div class="card-head"><h2>Novo agendamento</h2></div>
+        <form id="schedule-form" class="schedule-form" novalidate>
+          <div class="field-group">
+            <label for="service-select">Serviço</label>
+            <select id="service-select" required></select>
+          </div>
+          <div class="field-group">
+            <label for="barber-select">Barbeiro</label>
+            <select id="barber-select" required></select>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="date-input">Data</label>
+              <input id="date-input" type="date" required>
+            </div>
+            <div class="field-group">
+              <label for="time-select">Horário</label>
+              <select id="time-select" required></select>
+            </div>
+          </div>
+          <div class="schedule-meta">
+            <span id="price-label">Preço estimado: R$ 0,00</span>
+            <button type="submit" class="btn btn-primary">Confirmar</button>
+          </div>
+        </form>
+      </article>
+      <article class="dashboard-card glass profile-card">
+        <div class="card-head"><h2>Perfil</h2></div>
+        <form id="profile-form" class="profile-form" novalidate>
+          <div class="field-group">
+            <label for="profile-name">Nome</label>
+            <input id="profile-name" type="text" required>
+          </div>
+          <div class="field-group">
+            <label for="profile-email">E-mail</label>
+            <input id="profile-email" type="email" required>
+          </div>
+          <div class="field-group">
+            <label for="profile-phone">Telefone</label>
+            <input id="profile-phone" type="tel" required>
+          </div>
+          <button type="submit" class="btn btn-secondary">Atualizar perfil</button>
+        </form>
+      </article>
+    </section>
+  </main>
+  <div class="modal modal-confirm hidden" id="confirm-modal">
+    <div class="modal-content glass">
+      <p id="confirm-message">Deseja cancelar este agendamento?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-confirm="false">Não</button>
+        <button class="btn btn-primary" data-confirm="true">Sim</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agendamento.js"></script>
+</body>
+</html>

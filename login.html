@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Barbearia Corta na Frente Pica Atrás</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-auth page-login">
+  <div class="page-loader" id="page-loader"><div class="spinner"></div></div>
+  <header class="auth-header">
+    <a class="brand" href="index.html">Barbearia Corta na Frente Pica Atrás</a>
+    <a class="auth-link" href="cadastro.html">Criar conta</a>
+  </header>
+  <main class="auth-main">
+    <section class="auth-panel glass">
+      <div class="auth-eyecatcher">
+        <span>Premium</span>
+        <h1>Bem-vindo de volta.</h1>
+        <p>Faça login para acessar seu dashboard e agendar seu próximo corte.</p>
+      </div>
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" placeholder="seu@email.com" required>
+          <span class="field-error"></span>
+        </div>
+        <div class="field-group password-group">
+          <label for="login-password">Senha</label>
+          <input id="login-password" type="password" placeholder="••••••••" minlength="6" required>
+          <button type="button" class="toggle-password" data-target="login-password">Mostrar</button>
+          <span class="field-error"></span>
+        </div>
+        <div class="auth-actions">
+          <a href="recovery.html">Esqueci minha senha</a>
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </div>
+      </form>
+      <p class="auth-footer">Sem conta? <a href="cadastro.html">Crie agora</a></p>
+    </section>
+  </main>
+  <div class="toast-container"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
